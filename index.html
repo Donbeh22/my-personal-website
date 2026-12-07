@@ -32,6 +32,14 @@
       transform: translate(-50%, -50%) scale(1.12);
     }
 
+    /* Explore hint: now shown on every device, with wording to match */
+    .touch-hint { display: block; }
+    .touch-hint .hint-touch { display: none; }
+    @media (hover: none), (pointer: coarse) {
+      .touch-hint .hint-desktop { display: none; }
+      .touch-hint .hint-touch { display: inline; }
+    }
+
     /* Temporary on-screen debug message (see DEBUG in the script) */
     .audio-debug {
       position: fixed;
@@ -71,8 +79,11 @@
 
   </main>
 
-  <!-- Shown briefly on touch screens only -->
-  <p class="touch-hint" aria-hidden="true">Slide your finger around the room to explore</p>
+  <!-- Brief hint that fades out by itself (wording changes by device) -->
+  <p class="touch-hint" aria-hidden="true">
+    <span class="hint-desktop">Move your cursor around the room to explore</span>
+    <span class="hint-touch">Slide your finger around the room to explore</span>
+  </p>
 
   <!-- Sound on/off -->
   <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Toggle sound">🔇</button>
