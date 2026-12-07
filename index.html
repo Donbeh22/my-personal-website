@@ -32,8 +32,20 @@
       transform: translate(-50%, -50%) scale(1.12);
     }
 
-    /* Explore hint: now shown on every device, with wording to match */
-    .touch-hint { display: block; }
+         /* Explore hint: small, semi-transparent note, shown on every device */
+    .touch-hint {
+      display: block;
+      width: max-content;
+      max-width: min(14rem, 80vw);
+      padding: 0.5rem 0.9rem;
+      font-size: 1.1rem;
+      line-height: 1.25;
+      text-align: center;
+      color: rgba(243, 228, 196, 0.95);
+      background: rgba(30, 18, 9, 0.6);
+      border: 1px solid rgba(74, 44, 23, 0.7);
+      border-radius: 14px;
+    }
     .touch-hint .hint-touch { display: none; }
     @media (hover: none), (pointer: coarse) {
       .touch-hint .hint-desktop { display: none; }
